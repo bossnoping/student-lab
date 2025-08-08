@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.StudentScoreController">
+   <children>
+      <Label layoutX="342.0" layoutY="58.0" text="Get score">
+         <font>
+            <Font size="28.0" />
+         </font>
+      </Label>
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#handleBackToStudentsTableButton" text="Back to Student Table" />
+      <Label layoutX="208.0" layoutY="126.0" text="ID:" />
+      <Label layoutX="201.0" layoutY="176.0" text="Score" />
+      <Label layoutX="445.0" layoutY="126.0" text="Name" />
+      <Label layoutX="447.0" layoutY="176.0" text="Grade" />
+      <Label fx:id="idLabel" layoutX="300.0" layoutY="126.0" text="idLabel" />
+      <Label fx:id="scoreLabel" layoutX="300.0" layoutY="176.0" text="scoreLabel" />
+      <Label fx:id="nameLabel" layoutX="590.0" layoutY="126.0" text="nameLabel" />
+      <Label fx:id="gradeLabel" layoutX="590.0" layoutY="176.0" text="gradeLabel" />
+      <Label layoutX="201.0" layoutY="283.0" text="Add Score" />
+      <TextField fx:id="scoreTextField" layoutX="281.0" layoutY="279.0" />
+      <Button layoutX="461.0" layoutY="279.0" mnemonicParsing="false" onAction="#handleGiveScoreButton" text="OK" />
+      <Label fx:id="errorLabel" layoutX="281.0" layoutY="322.0" text="error" />
+      <Button layoutX="182.0" layoutY="14.0" mnemonicParsing="false" onAction="#handleBackToGridView" text="Back to Grid View" />
+   </children>
+</AnchorPane>

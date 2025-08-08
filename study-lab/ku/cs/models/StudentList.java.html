@@ -1,0 +1,72 @@
+<html>
+<head>
+<title>StudentList.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+StudentList.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">ku</span><span class="s2">.</span><span class="s1">cs</span><span class="s2">.</span><span class="s1">models</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">; </span><span class="s3">//test</span>
+
+<span class="s0">public class </span><span class="s1">StudentList </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Student</span><span class="s2">&gt; </span><span class="s1">students</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">StudentList</span><span class="s2">() {</span>
+        <span class="s1">students </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">addNewStudent</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">, </span><span class="s1">String name</span><span class="s2">) {</span>
+        <span class="s1">id </span><span class="s2">= </span><span class="s1">id</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">();</span>
+        <span class="s1">name </span><span class="s2">= </span><span class="s1">name</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">id</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;&quot;</span><span class="s2">) &amp;&amp; !</span><span class="s1">name</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s4">&quot;&quot;</span><span class="s2">)) {</span>
+            <span class="s1">Student exist </span><span class="s2">= </span><span class="s1">findStudentById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">exist </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">students</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Student</span><span class="s2">(</span><span class="s1">id</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">(), </span><span class="s1">name</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">()));</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Student findStudentById</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">) {</span>
+        <span class="s3">// for singular in plural</span>
+        <span class="s3">// for item in list</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Student student </span><span class="s2">: </span><span class="s1">students</span><span class="s2">) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">student</span><span class="s2">.</span><span class="s1">isId</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)) {</span>
+                <span class="s0">return </span><span class="s1">student</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return null</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">giveScoreToId</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">, </span><span class="s0">double </span><span class="s1">score</span><span class="s2">) {</span>
+        <span class="s1">Student exist </span><span class="s2">= </span><span class="s1">findStudentById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">exist </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">exist</span><span class="s2">.</span><span class="s1">addScore</span><span class="s2">(</span><span class="s1">score</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String viewGradeOfId</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">) {</span>
+        <span class="s1">Student exist </span><span class="s2">= </span><span class="s1">findStudentById</span><span class="s2">(</span><span class="s1">id</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">exist </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">return </span><span class="s1">exist</span><span class="s2">.</span><span class="s1">grade</span><span class="s2">();</span>
+        <span class="s2">}</span>
+        <span class="s0">return null</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">ArrayList</span><span class="s2">&lt;</span><span class="s1">Student</span><span class="s2">&gt; </span><span class="s1">getStudents</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">students</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
